@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Venta</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <h2>Venta #<span th:text="${venta.id}"></span></h2>
+    <p>Cliente: <strong th:text="${venta.cliente}"></strong></p>
+    <p>Total: S/. <strong th:text="${venta.total}"></strong></p>
+
+    <form th:action="@{/ventas/{id}/detalle/agregar(id=${venta.id})}"
+          th:object="${detalle}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="mb-3">
+            <label class="form-label">Producto</label>
+            <input type="text" class="form-control"
+                   th:field="*{producto}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input type="number" class="form-control"
+                   th:field="*{cantidad}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Precio</label>
+            <input type="number" step="0.01"
+                   class="form-control"
+                   th:field="*{precio}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary"
+                th:text="${detalle.id == null ? 'Añadir producto' : 'Actualizar producto'}">
+        </button>
+
+        <a th:href="@{/ventas}" class="btn btn-secondary">
+            Volver
+        </a>
+
+    </form>
+
+    <hr>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+            <th>Acción</th>
+        </tr>
+
+        <tr th:each="d : ${detalles}">
+            <td th:text="${d.producto}"></td>
+            <td th:text="${d.cantidad}"></td>
+            <td th:text="${d.precio}"></td>
+            <td th:text="${d.precio * d.cantidad}"></td>
+            <td>
+                <a th:href="@{/ventas/{vId}/detalle/editar/{dId}(vId=${venta.id}, dId=${d.id})}"
+                   class="btn btn-secondary btn-sm">
+                    Editar
+                </a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>
